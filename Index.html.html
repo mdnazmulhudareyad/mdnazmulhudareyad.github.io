@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Md Nazmul Huda Reyad | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Md Nazmul Huda Reyad, a Banking and Insurance graduate from Dhaka. It shows his career, education, skills, leadership roles, interests and a vlog and photo section. Futuristic dark design with glowing animations; similar to a developer or CV portfolio page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#050505;--card:#111;--line:#2c2c2c;--tx:#fff;--mut:#b8b8b8;--a:#ff1f2d;--b:#c70012;--c:#ff6b73}
+:root[data-theme="light"]{--bg:#fff;--card:#f7f7f7;--line:#e2e2e2;--tx:#111;--mut:#555;--a:#d90012;--b:#a8000f;--c:#ff3b47}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#fff;--card:#f7f7f7;--line:#e2e2e2;--tx:#111;--mut:#555;--a:#d90012;--b:#a8000f;--c:#ff3b47}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+canvas#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:16px;overflow-x:auto;max-width:70vw;scrollbar-width:none}.links a{color:var(--mut);text-decoration:none;font-size:.9rem;white-space:nowrap}.links a:hover{color:var(--a)}
+button.t{background:none;border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:4px 10px;cursor:pointer}
+section{padding:70px 5vw;max-width:1100px;margin:auto}
+h2{font-size:1.8rem;margin:0 0 28px}h2 span{color:var(--a)}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.1;margin:8px 0;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:1.2rem;color:var(--mut);min-height:1.8em}.role b{color:var(--a)}.cur{animation:bl 1s infinite}@keyframes bl{50%{opacity:0}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--tx);border:1px solid var(--line)}
+.btn.p{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border:0;box-shadow:0 0 24px color-mix(in srgb,var(--a) 40%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 8px 30px color-mix(in srgb,var(--a) 18%,transparent)}
+.card h3{margin:0 0 4px;font-size:1.05rem}.card small{color:var(--a)}.card p{color:var(--mut);margin:8px 0 0;font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:28px}
+.stat{text-align:center;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.stat b{display:block;font-size:1.7rem;color:var(--a)}.stat span{color:var(--mut);font-size:.8rem}
+.tl{border-left:2px solid var(--line);padding-left:22px;display:grid;gap:18px}.tl .card{position:relative}.tl .card::before{content:"";position:absolute;left:-30px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.88rem}.chip:hover{border-color:var(--b);color:var(--b)}
+.ico{font-size:1.8rem}
+footer{text-align:center;color:var(--mut);padding:40px 5vw;font-size:.85rem}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cur{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav><span class="logo" id="logo"></span><div class="links" id="links"></div><button class="t" id="theme" aria-label="Toggle theme">◐</button></nav>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script>
+/* ============ EDIT ONLY THIS BLOCK TO UPDATE YOUR WEBSITE ============ */
+const DATA = {
+  name: "Md Nazmul Huda Reyad",
+  short: "Reyad",
+  roles: ["Distribution Governance Associate","Banking & Insurance Graduate","Data & Risk Enthusiast","Community Volunteer"],
+  tagline: "I turn data, compliance and curiosity into clear decisions, and I film the journey along the way.",
+  location: "Dhaka, Bangladesh",
+  about: "I am a dynamic BBA graduate in Banking and Insurance from the University of Dhaka, skilled in data analysis, AI tools and statistics, with strong communication and problem-solving skills. I am passionate about using technology to improve business performance, and I work well under pressure in fast-paced teams. I currently work at MetLife Bangladesh in Distribution Governance. Outside work I lead student communities, play Kabadi, and capture life through photos and videos.",
+  stats: [["3.49","CGPA / 4.00"],["2","Bank Internships"],["4+","Years Volunteering"],["1000","Families Helped"]],
+  experience: [
+    {t:"Distribution Governance Associate",o:"MetLife Bangladesh",d:"Sep 2026 – Present",p:"Coordinate internal audits and track audit findings. Monitor risk action items and compliance issues. Analyze KRIs and prepare management dashboards. Work with Audit, Risk & Compliance, Legal and Distribution teams."},
+    {t:"Intern, Retail & SME Banking",o:"Eastern Bank PLC",d:"Dec 2025 – Mar 2026",p:"KYC/AML checks, customer onboarding and documentation."},
+    {t:"Intern, Micro-finance",o:"Grameen Bank Head Office",d:"Sep – Nov 2025",p:"Studied loan portfolios and repayment trends."}
+  ],
+  education: [
+    {t:"BBA in Banking and Insurance",o:"University of Dhaka",d:"2022 – 2026",p:"CGPA 3.49 / 4.00. Board scholarship recipient."},
+    {t:"HSC, Commerce",o:"Chattogram Govt. College of Commerce",d:"2020",p:"GPA 5.00"},
+    {t:"SSC",o:"Chittagong Ideal High School",d:"2018",p:"GPA 5.00"}
+  ],
+  skills: ["Data Analysis","MySQL (Basic)","HTML / CSS","MS Excel","MS Word","PowerPoint","Financial Planning & Analysis","Content Writing & Management","Event Planning & Management","KYC / AML","Bangla","English"],
+  leadership: [
+    {t:"General Secretary",o:"Banking & Insurance Club",d:"Feb 2026 – Present · volunteer since 2022"},
+    {t:"General Secretary",o:"Banking Family, Zahurul Haque Hall, Dhaka University",d:"Apr 2025 – Apr 2026"},
+    {t:"Member",o:"Bangladesh Red Crescent Society",d:""}
+  ],
+  interests: [["🏃","Kabadi","Former pro player, Inter-division Champion 2017"],["📸","Photography","Aesthetic, story-driven shots"],["🎬","Vlogging","Daily life in Dhaka"],["💳","FinTech & Digital Banking","Banking systems, risk and new tech trends"]],
+  /* Add a vlog: copy one line, change title, link, emoji and note */
+  vlogs: [
+    {e:"🎥",title:"A Day in My Life: Corporate Edition",link:"#",note:"Add your video link here"},
+    {e:"🌆",title:"Dhaka Aesthetic Walk",link:"#",note:"Add your video link here"},
+    {e:"🏋️",title:"Fitness & Food Routine",link:"#",note:"Add your video link here"}
+  ],
+  socials: [["Phone","tel:+8801316061081"],["Email","mailto:nazmulriad123@gmail.com"],["LinkedIn","https://www.linkedin.com/in/md-nazmul-huda-reyad-651b47285"],["Instagram (@reyadhues)","https://instagram.com/reyadhues"],["Instagram (@nazmul_reyad)","https://www.instagram.com/nazmul_reyad"],["Facebook","https://www.facebook.com/share/19XtYSA8F7/"]],
+  cvLink: "#",
+  volunteer: ["Volunteered during the 2024 flood emergency, helping affected communities","Helped distribute food, clean water and relief materials to 1000 families","Supported relief coordination and on-ground logistics during COVID-19","Volunteer at Red Crescent Divisional Camp 2018","Managed university events, seminars, workshops and awareness campaigns"],
+  certs: ["Fundamentals of Digital Marketing","Digital Marketing Advance Full Course","Research Paper Writing Project","Introduction to Data Analysis using Microsoft Excel","Waqf and Zakat Calculation","Business Analysis & Process Management"],
+  workshops: ["Road to Data Analytics (Dhaka University Research Society)","Graphic Design (Creative IT)","First Aid & Rescue (Red Crescent Bangladesh)","Zakat Calculation 2025 (CZM)"],
+  fields: ["Digital Banking and FinTech","Digital Supply Chain","Business Data Analysis","New Tech Trends","Financial Analysis and Market Research","Corporate Finance and Business Operations","Financial Risk Management"]
+};
+/* ================== END OF EDITABLE BLOCK ================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const D=DATA;
+document.title=D.name+" | Portfolio";
+$("#logo").textContent="<"+D.short+" />";
+const secs=[["about","About"],["experience","Career"],["education","Education"],["skills","Skills"],["impact","Impact"],["life","Life"],["vlogs","Vlogs"],["contact","Contact"]];
+$("#links").innerHTML=secs.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join("");
+const tl=a=>`<div class="tl">${a.map(x=>`<div class="card rv"><small>${esc(x.d||"")}</small><h3>${esc(x.t)}</h3><b style="font-weight:500">${esc(x.o)}</b>${x.p?`<p>${esc(x.p)}</p>`:""}</div>`).join("")}</div>`;
+$("#app").innerHTML=`
+<section class="hero"><div class="role">Hello, I’m</div><h1>${esc(D.name)}</h1>
+<div class="role"><b id="typed"></b><span class="cur">|</span></div>
+<p style="max-width:620px;color:var(--mut)">${esc(D.tagline)}</p>
+<div class="btns"><a class="btn p" href="#contact">Get in touch</a><a class="btn" href="#vlogs">Watch my vlogs</a><a class="btn" href="${esc(D.cvLink)}">Download CV</a></div>
+<p style="color:var(--mut);margin-top:22px">📍 ${esc(D.location)}</p></section>
+<section id="about" class="rv"><h2><span>01.</span> About me</h2><p style="max-width:760px;color:var(--mut)">${esc(D.about)}</p>
+<div class="stats">${D.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div></section>
+<section id="experience"><h2><span>02.</span> Professional journey</h2>${tl(D.experience)}</section>
+<section id="education"><h2><span>03.</span> Education</h2>${tl(D.education)}</section>
+<section id="skills" class="rv"><h2><span>04.</span> Skills</h2><div class="chips">${D.skills.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>
+<h3 style="margin:34px 0 14px">Leadership &amp; community</h3><div class="grid">${D.leadership.map(l=>`<div class="card"><small>${esc(l.d)}</small><h3>${esc(l.t)}</h3><p>${esc(l.o)}</p></div>`).join("")}</div></section>
+<section id="impact"><h2><span>★</span> Impact &amp; learning</h2><h3 style="margin:0 0 14px">Volunteering</h3><div class="grid">${D.volunteer.map(v=>`<div class="card rv"><p style="margin:0;color:var(--tx)">${esc(v)}</p></div>`).join("")}</div><h3 style="margin:30px 0 14px">Certifications</h3><div class="chips">${D.certs.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div><h3 style="margin:30px 0 14px">Workshops &amp; training</h3><div class="chips">${D.workshops.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div><h3 style="margin:30px 0 14px">Fields I love</h3><div class="chips">${D.fields.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div></section>
+<section id="life"><h2><span>05.</span> Personal life &amp; interests</h2><div class="grid">${D.interests.map(i=>`<div class="card rv"><div class="ico">${i[0]}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join("")}</div></section>
+<section id="vlogs"><h2><span>06.</span> Daily-life vlogs</h2><div class="grid">${D.vlogs.map(v=>`<a class="card rv" href="${esc(v.link)}" style="text-decoration:none;color:inherit" target="_blank" rel="noopener"><div class="ico">${v.e}</div><h3>${esc(v.title)}</h3><p>${esc(v.note)}</p><small>▶ Watch</small></a>`).join("")}</div></section>
+<section id="contact" class="rv"><h2><span>07.</span> Let’s connect</h2><div class="chips">${D.socials.map(s=>`<a class="chip" style="text-decoration:none;color:inherit" href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join("")}</div></section>`;
+$("#foot").textContent="© "+new Date().getFullYear()+" "+D.name+". Built with curiosity.";
+/* typing effect */
+let ri=0,ci=0,del=false;const el=$("#typed");
+(function tick(){const r=D.roles[ri];ci+=del?-1:1;el.textContent=r.slice(0,ci);
+ let ms=del?35:70;if(!del&&ci===r.length){del=true;ms=1400}else if(del&&ci===0){del=false;ri=(ri+1)%D.roles.length;ms=300}setTimeout(tick,ms)})();
+/* reveal */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(n=>io.observe(n));
+/* theme */
+try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+$("#theme").onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");const n=cur==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
+/* particle network background */
+const cv=$("#bg"),cx=cv.getContext("2d");let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(70,W/14|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+addEventListener("resize",rs);rs();
+(function draw(){cx.clearRect(0,0,W,H);const col=getComputedStyle(document.documentElement).getPropertyValue("--a").trim()||"#ff1f2d";cx.fillStyle=col;cx.strokeStyle=col;
+ P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.globalAlpha=.5;cx.fillRect(p.x,p.y,2,2);
+  for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){cx.globalAlpha=(1-d/120)*.18;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});
+ requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
